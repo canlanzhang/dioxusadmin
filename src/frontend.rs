@@ -59,29 +59,24 @@ pub fn Favorites() -> Element {
     let favorites = Favorites_resource.read();
 
     match favorites.as_ref() {
-        None => return rsx! { "加载中..." },
-        Some(Ok(list))=>{
-            return rsx! {
-                div { id:"favorites",
-                    div{ id: "Favorites_container",
-                        for l in list {
-                            div {  
-                                key:"{l.id}",
-                                class:"favorite-dog",
-                                img {src:"{l.url}"  }
-                            }
+        None => rsx! { "加载中..." },
+        Some(Ok(list))=> rsx! {
+            div { id:"favorites",
+                div{ id: "Favorites_container",
+                    for l in list {
+                        div {  
+                            key:"{l.id}",
+                            class:"favorite-dog",
+                            img {src:"{l.url}"  }
                         }
                     }
-                }   
-           }
+                }
+            }   
         },
-        Some(Err(_)) =>{
-            return rsx!{"加载失败"}
+        Some(Err(_)) => rsx! {
+            "加载失败"
         },
-     
-
-    };
-
+    }
   
 }
 

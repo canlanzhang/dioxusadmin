@@ -106,3 +106,5 @@ https://images.dog.ceo/breeds/spaniel-welsh/n02102177_4211.jpg
 https://images.dog.ceo/breeds/coonhound/n02089078_2935.jpg
 https://images.dog.ceo/breeds/terrier-american/n02093428_2214.jpg
 https://images.dog.ceo/breeds/keeshond/n02112350_7789.jpg
+https://images.dog.ceo/breeds/rough-collie/Collie-Rough.jpg
+https://images.dog.ceo/breeds/greyhound-indian/rampur-greyhound.jpg
