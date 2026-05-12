@@ -73,8 +73,8 @@ pub fn Favorites() -> Element {
                 }
             }   
         },
-        Some(Err(_)) => rsx! {
-            "加载失败"
+        Some(Err(e)) => rsx! {
+            "加载失败: {e}"
         },
     }
   
