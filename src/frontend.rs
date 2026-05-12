@@ -1,9 +1,11 @@
+use crate::Route;
+use crate::backend::Dog;
 use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
 use crate::TitleState;
 
 use crate::{
-    backend::{save_dog},
+    backend::{save_dog,list_dogs},
 };
 
 //use anyhow::Result;
@@ -37,9 +39,55 @@ fn Title() -> Element {
     }
 }
 
+#[component]
+pub fn NavBar() -> Element {
+    rsx! {
+        div {id:"title",
+            Link{to:Route::DogView,
+                h1 { "🌭 HotDog! " }
+        }
+        Link {to: Route::Favorites,id: "heart","♥️"}
+     }
+     Outlet::<Route> {}
+    }
+}
 
 #[component]
-fn DogView() -> Element {
+pub fn Favorites() -> Element {
+    let Favorites_resource = use_server_future(list_dogs)?;
+
+    let favorites = Favorites_resource.read();
+
+    match favorites.as_ref() {
+        None => return rsx! { "加载中..." },
+        Some(Ok(list))=>{
+            return rsx! {
+                div { id:"favorites",
+                    div{ id: "Favorites_container",
+                        for l in list {
+                            div {  
+                                key:"{l.id}",
+                                class:"favorite-dog",
+                                img {src:"{l.url}"  }
+                            }
+                        }
+                    }
+                }   
+           }
+        },
+        Some(Err(_)) =>{
+            return rsx!{"加载失败"}
+        },
+     
+
+    };
+
+  
+}
+
+
+#[component]
+pub fn DogView() -> Element {
     let mut img_src = use_resource(|| async move {
          reqwest::get( "https://dog.ceo/api/breeds/image/random" )
              . await

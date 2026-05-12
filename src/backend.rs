@@ -20,9 +20,9 @@ use std::time::Duration;
 
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
-struct Dog {
-    id: i32,
-    url: String,
+pub struct Dog {
+    pub id: i32,
+    pub url: String,
 }
 // Expose a `save_dog` endpoint on our server that takes an "image" parameter
 #[post("/api/save_dog")]
@@ -59,3 +59,13 @@ pub async fn save_dog(image: String) -> Result<()> {
     Ok(())
 }
 
+#[post("/api/list_dogs")]
+pub async fn list_dogs() -> Result<Vec<Dog>> {
+    let pool = get_db_pool().await; 
+    let dogs:Vec<Dog> = sqlx::query_as!(Dog, "SELECT id,url FROM dogs")
+        .fetch_all(&pool)
+        .await?;
+    info!("{dogs:?}");
+    Ok(dogs)
+
+}

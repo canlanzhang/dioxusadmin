@@ -10,8 +10,15 @@ const HEADER_SVG: Asset = asset!("/assets/header.svg");
 
 #[derive(Routable, PartialEq, Clone)]
 enum Route {
+    #[layout(NavBar)]
     #[route("/")]
-    Home,
+    DogView,
+
+    #[route("/favorites")]
+    Favorites,
+
+    //#[route("/:..segments")]
+    //PageNotFound {segments: Vec<String>},
 }
 
 
